@@ -45,9 +45,18 @@ curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 Se o `winget` perguntar sobre os termos das fontes, digite `Y` e Enter. Se aparecer "winget não é reconhecido" (Windows 10 mais antigo), instale o "Instalador de
-Aplicativo" pela Microsoft Store e repita. Feche o terminal, abra de novo e confira com
-`claude --version`. Se der erro, o guia oficial está em
-<https://code.claude.com/docs/en/setup>.
+Aplicativo" pela Microsoft Store e repita.
+
+**No Windows, rode mais esta linha** no mesmo PowerShell. O instalador do Claude Code avisa, em inglês, que a pasta
+`.local\bin` não está no PATH: sem esta linha o Windows não acha o comando `claude`.
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin", 'User')
+```
+
+Depois, **feche o terminal, abra de novo** e confira com `claude --version` (no Windows ou no Mac).
+
+Se continuar dando erro, o guia oficial está em <https://code.claude.com/docs/en/setup>.
 
 **2. Baixar o seu cérebro**
 
@@ -129,15 +138,16 @@ copia o arquivo, ajusta com você (tamanho, tom, formato) e liga o novo em `.cla
 
 | Sintoma | O que fazer |
 |---|---|
-| `claude` não é reconhecido | feche e abra o terminal; se continuar, veja o guia oficial do passo 1 |
+| `claude` não é reconhecido (Windows) | rode no PowerShell `[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin", 'User')`, feche, abra de novo e confira com `claude --version` |
+| `claude` não é reconhecido (Mac) | feche e abra o terminal; se continuar, veja o guia oficial do passo 1 |
 | "blocking because Git Bash wasn't found" | falta o Git no Windows: rode a primeira linha do passo 1 e reabra |
 | "hook error" ao rodar comandos | falta o Node: diga ao Claude "verifique meu ambiente" |
 | aviso de conflito na sincronização | diga "resolve o conflito do git comigo"; nada se perde |
 
 ## Quer ir além
 
-Versões novas deste modelo, o cérebro de engenharia completo e a trilha de vídeo avançada ficam na mentoria:
-Saiba mais: <https://aulas.spx.ia.br>
+Travou em algum passo ou quer trocar ideia com quem também está montando o seu cérebro? Entre na comunidade gratuita:
+<https://aulas.spx.ia.br/gratis>
 
 ## Licença e créditos
 
